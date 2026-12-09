@@ -1,0 +1,308 @@
+
+    :root {
+      --bg-base: #0a0e17;
+      --bg-surface: #111827;
+      --bg-elevated: #172033;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --amber: #f59e0b;
+      --amber-hover: #fbbf24;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: #e2e8f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Sticky Dark Glassmorphic Navbar */
+    .navbar-yr {
+      background: rgba(10, 14, 23, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 0;
+    }
+
+    .nav-link {
+      color: #94a3b8 !important;
+      font-weight: 500;
+      font-size: 0.94rem;
+      padding: 0.5rem 0.9rem !important;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #ffffff !important;
+    }
+
+    /* Hero Section */
+    .hero-yr {
+      position: relative;
+      padding: 4.5rem 0 4rem;
+      background:
+        linear-gradient(115deg, rgba(10, 14, 23, 0.94) 0%, rgba(10, 14, 23, 0.80) 55%, rgba(10, 14, 23, 0.93) 100%),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Everest_kalapatthar.jpg?width=1800') center/cover no-repeat;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .finder-panel {
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.25rem;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Cards */
+    .card-yr {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.15rem;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card-yr:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .media-box {
+      position: relative;
+      height: 205px;
+      background: #151e30;
+      overflow: hidden;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card-yr:hover .media-box img {
+      transform: scale(1.03);
+    }
+
+    .media-badge-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .media-gradient-bottom {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 10px;
+      background: linear-gradient(to top, rgba(10, 14, 23, 0.96), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .tag-dark {
+      background: rgba(10, 14, 23, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .tag-gem {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .tag-iconic {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Buttons & Inputs */
+    .btn-amber {
+      background: var(--amber);
+      color: #0a0e17;
+      font-weight: 700;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.58rem 1.2rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-hover);
+      color: #0a0e17;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+      border-radius: 0.75rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .filter-pill {
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: #94a3b8;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .filter-pill.active {
+      background: var(--amber);
+      color: #0a0e17;
+      border-color: var(--amber);
+    }
+
+    .form-control, .form-select {
+      background-color: #0b101b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      border-radius: 0.75rem;
+      padding: 0.58rem 0.88rem;
+      font-size: 0.91rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      background-color: #0b101b;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.16);
+      color: #ffffff;
+    }
+
+    .section-space {
+      padding: 4.25rem 0;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Modal Gallery & Tabs */
+    .modal-hero-img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-thumb {
+      width: 100%;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 0.65rem;
+      cursor: pointer;
+      opacity: 0.58;
+      border: 2px solid transparent;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-thumb:hover, .modal-thumb.active {
+      opacity: 1;
+      border-color: var(--amber);
+    }
+
+    .modal-content {
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.25rem;
+    }
+
+    .nav-tabs {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-tabs .nav-link {
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      color: #94a3b8 !important;
+      padding: 0.65rem 0.95rem !important;
+    }
+
+    .nav-tabs .nav-link.active {
+      background: transparent !important;
+      color: var(--amber) !important;
+      border-bottom: 2px solid var(--amber) !important;
+      font-weight: 600;
+    }
+
+    .itinerary-step {
+      position: relative;
+      padding-left: 1.5rem;
+      padding-bottom: 1.1rem;
+      border-left: 2px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .itinerary-step:last-child {
+      border-left-color: transparent;
+      padding-bottom: 0;
+    }
+
+    .itinerary-step::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1090;
+    }

@@ -1,0 +1,26 @@
+
+node_modules/
+backend/node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+backend/.env
+**/node_modules/
+*.log
+old-html/
+
+# Java build files
+**/target/
+**/build/
+*.class
+
+# SQLite temporary files
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm

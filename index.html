@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YatraRide Nepal | Nationwide Travel Guide, Hidden Gems &amp; Vehicle Rental</title>
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+</head>
+<body>
+
+  <!-- Clean Sticky Dark Glassmorphic Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-yr sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-white" href="#home">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning text-dark" style="width:36px;height:36px;">
+          <i class="bi bi-compass-fill"></i>
+        </span>
+        <span>YatraRide <span class="text-warning">Nepal</span></span>
+      </a>
+      <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#explore">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#vehicles">Vehicle Fleet</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stays">Stays &amp; Homestays</a></li>
+          <li class="nav-item"><a class="nav-link" href="#planner">Trip Cost Planner</a></li>
+          <li class="nav-item"><a class="nav-link" href="#support">Customer Care</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+          <button class="btn btn-sm btn-ghost px-3" data-bs-toggle="modal" data-bs-target="#bookingsModal">
+            <i class="bi bi-bag-check text-warning me-1"></i>Reservation Bag
+            <span id="bookingBadge" class="badge bg-warning text-dark rounded-pill ms-1">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero & Smart Trip Finder -->
+  <header class="hero-yr" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="badge rounded-pill bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-3 py-2 mb-3">
+            All 77 Districts • 78 Starting Hubs • 48 Real Nepal Destinations
+          </span>
+          <h1 class="display-5 fw-bold text-white mb-3">
+            Plan Any Route Across Nepal. Rent the Ride.
+          </h1>
+          <p class="text-secondary fs-6 mb-4">
+            Select any of 78 starting cities across all 7 provinces—from Biratnagar, Jhapa, and Butwal to Pokhara and Kathmandu—to calculate real road distances, 1-day same-day return trips (NPR 0 hotel cost), or multi-day Himalayan expeditions.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#explore" class="btn btn-amber">Explore 48 Destinations</a>
+            <a href="#vehicles" class="btn btn-ghost px-3">Browse Vehicle Fleet</a>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <form id="tripFinderForm" class="finder-panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold text-white mb-0"><i class="bi bi-sliders text-warning me-2"></i>Smart Trip Finder</h5>
+              <button type="button" id="nearMeBtn" class="btn btn-sm btn-ghost">
+                <i class="bi bi-geo-alt text-warning me-1"></i>Use My GPS Location
+              </button>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small text-secondary mb-1">Starting City (All 77 Districts)</label>
+                <select id="fCity" class="form-select"></select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small text-secondary mb-1">Trip Duration</label>
+                <select id="fDuration" class="form-select">
+                  <option value="all">All Durations</option>
+                  <option value="1">1 Day Same-Day Return (NPR 0 Hotel)</option>
+                  <option value="2-3">2–3 Days Weekend</option>
+                  <option value="4-5">4–5 Days Mid-Trip</option>
+                  <option value="7">7 Days Week-Long</option>
+                  <option value="10+">10+ Days Expedition</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label small text-secondary mb-1">Travel Mode</label>
+                <select id="fMode" class="form-select">
+                  <option value="All Modes">All Modes</option>
+                  <option value="Rental Scooter/Bike" selected>Rental Scooter/Bike</option>
+                  <option value="Local Bus / Shared Jeep">Local Bus / Shared Jeep</option>
+                  <option value="Private 4WD / Road Trip">Private 4WD / Road Trip</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label small text-secondary mb-1">Rating / Vibe Filter</label>
+                <select id="fRatingType" class="form-select">
+                  <option value="all">All Places (48)</option>
+                  <option value="gem">Hidden Gems &amp; Underrated Spots</option>
+                  <option value="iconic">Iconic &amp; Highly Rated</option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label small text-secondary mb-1">Sort By</label>
+                <select id="fSort" class="form-select">
+                  <option value="recommended">Recommended</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="dist-asc">Shortest Distance</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center small mb-1">
+                  <span class="text-secondary">Budget Ceiling (Per Person)</span>
+                  <strong class="text-warning" id="fBudgetCeilingLabel">Up to NPR 65,000</strong>
+                </div>
+                <input type="range" id="fBudgetCeiling" class="form-range" min="1500" max="65000" step="1000" value="65000">
+              </div>
+
+              <div class="col-12 pt-1">
+                <button type="submit" class="btn btn-amber w-100 py-2">
+                  Show Matching Routes, Costs &amp; Nearby Vehicles
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nearby Pickup Hub Preview -->
+  <section class="section-space" id="nearbySection">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+        <div>
+          <span class="text-warning small fw-semibold text-uppercase">Local Pickup Hub</span>
+          <h3 class="fw-bold text-white mb-1">Vehicles &amp; Stays Near <span id="nearbyCityLabel" class="text-warning">Biratnagar</span></h3>
+          <p class="small text-secondary mb-0" id="nearbyAddressLabel">Pickup Hub: Traffic Chowk, Biratnagar (Koshi Province)</p>
+        </div>
+        <a href="#vehicles" class="btn btn-sm btn-ghost px-3">View Full Vehicle Fleet</a>
+      </div>
+      <div class="row g-4" id="nearbyGrid"></div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Destination Directory (48 Destinations) -->
+  <main class="section-space section-divider" id="explore">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <span class="text-warning small fw-semibold text-uppercase" id="destRegionTag">DEPARTING FROM BIRATNAGAR</span>
+          <h2 class="fw-bold text-white mb-1" id="destSectionTitle">Destinations &amp; Hidden Gems from Biratnagar</h2>
+          <p class="text-secondary small mb-0">Click any destination for full route breakdown, day-by-day itinerary, verified hotel phone numbers, map, and traveler reviews.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2" id="discoveryPills">
+          <button class="filter-pill active" data-rtype="all">All Places (<span id="countAll">48</span>)</button>
+          <button class="filter-pill" data-rtype="gem">Hidden Gems &amp; Underrated</button>
+          <button class="filter-pill" data-rtype="iconic">Iconic &amp; Highly Rated</button>
+        </div>
+      </div>
+
+      <!-- Quick Filter Bar -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary text-secondary"><i class="bi bi-search"></i></span>
+            <input type="text" id="destSearchInput" class="form-control" placeholder="Search Betana, Jefale, Mundum, EBC, ABC, Rara...">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select id="destProvinceFilter" class="form-select">
+            <option value="all">All 7 Provinces</option>
+            <option value="Koshi Province">Koshi Province</option>
+            <option value="Madhesh Province">Madhesh Province</option>
+            <option value="Bagmati Province">Bagmati Province</option>
+            <option value="Gandaki Province">Gandaki Province</option>
+            <option value="Lumbini Province">Lumbini Province</option>
+            <option value="Karnali Province">Karnali Province</option>
+            <option value="Sudurpashchim Province">Sudurpashchim Province</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select id="destDurQuick" class="form-select">
+            <option value="all">All Durations</option>
+            <option value="1">1 Day Same-Day Return (NPR 0 Hotel)</option>
+            <option value="2-3">2–3 Days Weekend</option>
+            <option value="4-5">4–5 Days Mid-Trip</option>
+            <option value="7">7 Days Week-Long</option>
+            <option value="10+">10+ Days Expedition</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="destSortSelect" class="form-select">
+            <option value="recommended">Sort: Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="dist-asc">Shortest Distance</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Same-Day Return Banner -->
+      <div id="sameDayNotice" class="p-3 rounded-4 bg-success bg-opacity-10 border border-success border-opacity-25 mb-4 d-none">
+        <div class="d-flex align-items-center gap-3 small">
+          <i class="bi bi-sun text-warning fs-5"></i>
+          <div>
+            <strong class="text-white">1-Day Same-Day Return Trips from <span id="sameDayCitySpan">Biratnagar</span>:</strong>
+            <span class="text-secondary">Morning departure and evening return on the same day—hotel stay cost is calculated as NPR 0.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="destinationsGrid"></div>
+    </div>
+  </main>
+
+  <!-- Plain-English Vehicle Rental Fleet -->
+  <section class="section-space section-divider" id="vehicles">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <span class="text-warning small fw-semibold text-uppercase">Self-Drive &amp; Chauffeur Fleet</span>
+          <h2 class="fw-bold text-white mb-1">Vehicle Rental Fleet</h2>
+          <p class="text-secondary small mb-0">Clear vehicle categories available across 10 pickup hubs in Nepal.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2" id="vehicleCategoryPills">
+          <button class="filter-pill active" data-vcat="all">All Vehicles</button>
+          <button class="filter-pill" data-vcat="Scooters (110cc–125cc)">Scooters (110cc–125cc)</button>
+          <button class="filter-pill" data-vcat="Street Bikes (150cc–250cc)">Street Bikes (150cc–250cc)</button>
+          <button class="filter-pill" data-vcat="Touring Bikes (250cc–411cc)">Touring Bikes (250cc–411cc)</button>
+          <button class="filter-pill" data-vcat="Mountain SUVs (7-Seater)">Mountain SUVs (7-Seater)</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <select id="vCityFilter" class="form-select">
+            <option value="all">All 10 Pickup Hubs</option>
+            <option value="Biratnagar">Biratnagar</option>
+            <option value="Dharan">Dharan</option>
+            <option value="Itahari">Itahari</option>
+            <option value="Birtamod">Birtamod</option>
+            <option value="Kathmandu">Kathmandu</option>
+            <option value="Pokhara">Pokhara</option>
+            <option value="Butwal">Butwal</option>
+            <option value="Chitwan">Chitwan</option>
+            <option value="Nepalgunj">Nepalgunj</option>
+            <option value="Dhangadhi">Dhangadhi</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select id="vSortFilter" class="form-select">
+            <option value="price-asc">Daily Rate: Low to High</option>
+            <option value="price-desc">Daily Rate: High to Low</option>
+          </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-center gap-3">
+          <span class="small text-secondary text-nowrap">Max Daily Budget: <strong class="text-warning" id="vMaxLabel">NPR 10,000</strong></span>
+          <input type="range" id="vMaxRange" class="form-range" min="1100" max="10000" step="300" value="10000">
+        </div>
+      </div>
+
+      <div class="row g-4" id="vehiclesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Stays & Homestays Directory -->
+  <section class="section-space section-divider" id="stays">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+        <div>
+          <span class="text-warning small fw-semibold text-uppercase">Partner Hotels &amp; Community Homestays</span>
+          <h2 class="fw-bold text-white mb-1">Stays &amp; Homestays Across Nepal</h2>
+          <p class="text-secondary small mb-0">Call each property’s dedicated local front-desk number directly or add a room stay to your Reservation Bag.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <input type="text" id="staySearchInput" class="form-control form-control-sm" style="width:220px;" placeholder="Search city or stay...">
+          <div class="d-flex flex-wrap gap-2" id="stayTierPills">
+            <button class="filter-pill active" data-stier="all">All Tiers</button>
+            <button class="filter-pill" data-stier="Budget">Budget</button>
+            <button class="filter-pill" data-stier="Standard">Standard</button>
+            <button class="filter-pill" data-stier="Comfort">Comfort</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="staysGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Trip Cost Planner -->
+  <section class="section-space section-divider" id="planner">
+    <div class="container">
+      <div class="card-yr p-4 p-md-5">
+        <div class="mb-4">
+          <span class="text-warning small fw-semibold text-uppercase">Nationwide Budget Calculator</span>
+          <h2 class="fw-bold text-white mb-1">Trip Cost Planner</h2>
+          <p class="text-secondary small mb-0">Estimate round-trip transport/rental, fuel, hotel nights, meals, and conservation permits from any of the 78 starting cities.</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label small text-secondary">Destination (48 Places)</label>
+            <select id="pDest" class="form-select"></select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small text-secondary">Starting City (All 77 Districts)</label>
+            <select id="pCity" class="form-select"></select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label small text-secondary">Travelers</label>
+            <input id="pTrav" type="number" min="1" max="20" value="2" class="form-control">
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label small text-secondary">Hotel Tier</label>
+            <select id="pTier" class="form-select">
+              <option value="Budget">Budget</option>
+              <option value="Standard" selected>Standard</option>
+              <option value="Comfort">Comfort</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-secondary">Transport / Rental Option</label>
+            <select id="pVehicle" class="form-select">
+              <option value="Local Bus / Shared Jeep">Local Bus / Shared Jeep</option>
+              <option value="Private 4WD / Road Trip">Private 4WD / Mountain SUV</option>
+              <option value="own_vehicle">Own Bike / Car (Fuel Only)</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-secondary">Visitor Nationality (Permits)</label>
+            <select id="pNationality" class="form-select">
+              <option value="Nepali" selected>Nepali Citizen</option>
+              <option value="SAARC">SAARC National</option>
+              <option value="Foreign">Foreign Visitor</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="plannerResult" class="mt-4 pt-4 border-top border-secondary border-opacity-25"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with Customer Care & Direct Support (+977 9819368259) -->
+  <footer class="section-divider py-5 bg-black bg-opacity-40" id="support">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 fw-bold text-white fs-5 mb-2">
+            <i class="bi bi-compass-fill text-warning"></i>
+            <span>YatraRide <span class="text-warning">Nepal</span></span>
+          </div>
+          <p class="small text-secondary mb-0">
+            Nationwide travel planner, hidden gem &amp; waterfall guide, two-wheeler &amp; Mountain SUV rental network, and verified local hotel directory covering all 77 districts of Nepal.
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h6 class="fw-bold text-white mb-2">Quick Navigation</h6>
+          <ul class="list-unstyled small text-secondary mb-0 d-grid gap-1">
+            <li><a href="#explore" class="text-secondary text-decoration-none">Destinations &amp; Hidden Gems</a></li>
+            <li><a href="#vehicles" class="text-secondary text-decoration-none">Vehicle Rental Fleet</a></li>
+            <li><a href="#stays" class="text-secondary text-decoration-none">Stays &amp; Homestays</a></li>
+            <li><a href="#planner" class="text-secondary text-decoration-none">Trip Cost Planner</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h6 class="fw-bold text-white mb-2">Customer Care &amp; Direct Support</h6>
+          <p class="small text-secondary mb-2">
+            Need help planning a multi-district itinerary or arranging a vehicle pickup? Call our direct customer care line:
+          </p>
+          <a href="tel:+9779819368259" class="d-inline-flex align-items-center gap-2 text-warning fw-bold text-decoration-none fs-6 mb-1">
+            <i class="bi bi-telephone-fill"></i> +977 9819368259
+          </a>
+          <div class="small text-secondary">Email: support@yatraridenepal.com</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- DESTINATION DETAIL MODAL                                  -->
+  <!-- ========================================================= -->
+  <div class="modal fade" id="destModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-secondary border-opacity-25">
+          <div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <span id="mDestTypeBadge" class="badge"></span>
+              <span id="mDestTag" class="badge bg-warning text-dark fw-semibold"></span>
+              <span id="mDestDiff" class="badge bg-dark border border-secondary text-light"></span>
+            </div>
+            <h4 class="modal-title fw-bold text-white" id="mDestTitle">Destination Guide</h4>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4" id="mDestBody"></div>
+
+        <div class="modal-footer border-secondary border-opacity-25 justify-content-between flex-wrap gap-2">
+          <a id="mMapsLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">
+            <i class="bi bi-map text-warning me-1"></i>Open Directions in Google Maps
+          </a>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-ghost" data-bs-dismiss="modal">Close</button>
+            <button type="button" id="mCalcCostBtn" class="btn btn-sm btn-amber">Load in Trip Cost Planner</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle / Stay Reservation Modal -->
+  <div class="modal fade" id="reserveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold text-white" id="rModalTitle">Reserve</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="rModalInfo" class="mb-3"></div>
+          <form id="reserveForm">
+            <input type="hidden" id="resItemId">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label small text-secondary">Full Name</label>
+                <input type="text" id="resName" class="form-control" placeholder="Enter your full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Your Mobile Number</label>
+                <input type="tel" id="resPhone" class="form-control" placeholder="98XXXXXXXX" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Pickup Hub / Location</label>
+                <select id="resCity" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Start Date</label>
+                <input type="date" id="resDate" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-secondary">Duration (Days / Nights)</label>
+                <input type="number" id="resDays" class="form-control" min="1" max="30" value="2" required>
+              </div>
+              <div class="col-12" id="gearAddonsBox">
+                <label class="form-label small text-secondary">Touring Gear Add-Ons</label>
+                <div class="d-flex flex-wrap gap-3 small">
+                  <label class="form-check-label">
+                    <input type="checkbox" class="form-check-input me-1 gear-opt" data-cost="150" checked> Extra ISI Helmet (NPR 150/d)
+                  </label>
+                  <label class="form-check-label">
+                    <input type="checkbox" class="form-check-input me-1 gear-opt" data-cost="250"> Waterproof Saddle Bags (NPR 250/d)
+                  </label>
+                  <label class="form-check-label">
+                    <input type="checkbox" class="form-check-input me-1 gear-opt" data-cost="100"> Phone Mount &amp; Bungee (NPR 100/d)
+                  </label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 rounded-3 bg-black bg-opacity-40 border border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                  <span class="small text-secondary">Estimated Total</span>
+                  <strong class="fs-5 text-warning" id="resTotal">NPR 0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-amber">Add to Reservation Bag</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservation Bag Modal -->
+  <div class="modal fade" id="bookingsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold text-white">Reservation Bag</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="bookingsListBody">
+          <p class="text-secondary small text-center py-3 mb-0">Your reservation bag is currently empty.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="js/app.js"></script>
+</body>
+</html>
